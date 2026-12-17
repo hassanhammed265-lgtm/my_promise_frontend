@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+/*
+ * THEME -- every color in the app comes from these tokens.
+ * To re-skin the app, edit the hex values in this block only.
+ *
+ *  brand   : buttons, links, icons, focus rings (was indigo)
+ *  accent  : secondary highlight used in gradients (was purple)
+ *  ink     : dark surfaces -- navbar, footer, hero (was gray-700/800/900)
+ *  paper   : light page background (was gray-50)
+ *  kept / pending / broken : promise status colors (was emerald / amber / red)
+ */
+@theme {
+  /* Brand -- teal */
+  --color-brand-50:  #f0fdfa;
+  --color-brand-100: #ccfbf1;
+  --color-brand-200: #99f6e4;
+  --color-brand-300: #5eead4;
+  --color-brand-400: #2dd4bf;
+  --color-brand-500: #14b8a6;
+  --color-brand-600: #0d9488;
+  --color-brand-700: #0f766e;
+  --color-brand-800: #115e59;
+  --color-brand-900: #134e4a;
+
+  /* Accent -- warm coral, used sparingly in gradients */
+  --color-accent-400: #fb923c;
+  --color-accent-600: #ea580c;
+
+  /* Dark surfaces -- deep green-tinted slate */
+  --color-ink-700: #1f3b3d;
+  --color-ink-800: #12292b;
+  --color-ink-900: #0b1b1d;
+
+  /* Light page background -- warm off-white */
+  --color-paper: #f7f5ef;
+
+  /* Promise status colors */
+  --color-kept-100: #dcfce7;
+  --color-kept-500: #22c55e;
+  --color-kept-600: #16a34a;
+  --color-kept-800: #166534;
+
+  --color-pending-100: #ffedd5;
+  --color-pending-400: #fb923c;
+  --color-pending-600: #ea580c;
+  --color-pending-800: #9a3412;
+
+  --color-broken-50:  #fff1f2;
+  --color-broken-100: #ffe4e6;
+  --color-broken-200: #fecdd3;
+  --color-broken-300: #fda4af;
+  --color-broken-500: #f43f5e;
+  --color-broken-600: #e11d48;
+  --color-broken-700: #be123c;
+}
+
+/* Toast notification colors follow the theme */
+:root {
+  --toastify-color-success: var(--color-kept-600);
+  --toastify-color-error: var(--color-broken-600);
+  --toastify-color-info: var(--color-brand-600);
+  --toastify-color-warning: var(--color-pending-400);
+}
+
+.loadingSpinnerContainer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 5000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loadingSpinner {
+  width: 64px;
+  height: 64px;
+  border: 8px solid;
+  border-color: var(--color-brand-600) transparent var(--color-ink-700) transparent;
+  border-radius: 50%;
+  animation: spin 1.2s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.active {
+  background-color: var(--color-ink-800);
+  color: #fff;
+}
